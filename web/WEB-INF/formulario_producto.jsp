@@ -20,25 +20,31 @@
     <form method="post" action="<%= request.getContextPath() %>/productos">
         <input type="hidden" name="accion" value="<%= editando ? "actualizar" : "crear" %>">
         <% if (editando) { %>
-            <input type="hidden" name="id" value="<%= producto.getId() %>">
+            <input type="hidden" name="id" value="<%= producto.idProducto %>">
         <% } %>
 
         <p>
             <label for="nombre">Nombre:</label><br>
             <input type="text" id="nombre" name="nombre" required
-                   value="<%= editando ? producto.getNombre() : "" %>">
+                   value="<%= editando ? producto.nombre : "" %>">
+        </p>
+
+        <p>
+            <label for="categoriaId">ID Categoría:</label><br>
+            <input type="number" id="categoriaId" name="categoriaId" required
+                   value="<%= editando ? producto.categoriaId : "1" %>">
         </p>
 
         <p>
             <label for="precio">Precio:</label><br>
             <input type="number" step="0.01" id="precio" name="precio" required
-                   value="<%= editando ? producto.getPrecio() : "" %>">
+                   value="<%= editando ? producto.precio : "" %>">
         </p>
 
         <p>
             <label for="stock">Stock:</label><br>
             <input type="number" id="stock" name="stock" required
-                   value="<%= editando ? producto.getStock() : "" %>">
+                   value="<%= editando ? producto.stock : "" %>">
         </p>
 
         <p>

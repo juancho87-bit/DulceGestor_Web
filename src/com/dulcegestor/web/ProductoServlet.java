@@ -25,34 +25,38 @@ public class ProductoServlet extends HttpServlet {
             accion = "listar";
         }
 
-        switch (accion) {
-            case "nuevo":
-                request.setAttribute("modo", "crear");
-                RequestDispatcher rdNuevo = request.getRequestDispatcher("/formulario_producto.jsp");
-                rdNuevo.forward(request, response);
-                break;
+        try {
+            switch (accion) {
+                case "nuevo":
+                    request.setAttribute("modo", "crear");
+                    RequestDispatcher rdNuevo = request.getRequestDispatcher("/formulario_producto.jsp");
+                    rdNuevo.forward(request, response);
+                    break;
 
-            case "editar":
-                int idEditar = Integer.parseInt(request.getParameter("id"));
-                Producto productoEditar = buscarPorId(idEditar);
-                request.setAttribute("producto", productoEditar);
-                request.setAttribute("modo", "actualizar");
-                RequestDispatcher rdEditar = request.getRequestDispatcher("/formulario_producto.jsp");
-                rdEditar.forward(request, response);
-                break;
+                case "editar":
+                    int idEditar = Integer.parseInt(request.getParameter("id"));
+                    Producto productoEditar = buscarPorId(idEditar);
+                    request.setAttribute("producto", productoEditar);
+                    request.setAttribute("modo", "actualizar");
+                    RequestDispatcher rdEditar = request.getRequestDispatcher("/formulario_producto.jsp");
+                    rdEditar.forward(request, response);
+                    break;
 
-            case "eliminar":
-                int idEliminar = Integer.parseInt(request.getParameter("id"));
-                productoDAO.eliminar(idEliminar);
-                response.sendRedirect(request.getContextPath() + "/productos");
-                break;
+                case "eliminar":
+                    int idEliminar = Integer.parseInt(request.getParameter("id"));
+                    productoDAO.eliminar(idEliminar);
+                    response.sendRedirect(request.getContextPath() + "/productos");
+                    break;
 
-            default:
-                List<Producto> lista = productoDAO.consultar();
-                request.setAttribute("productos", lista);
-                RequestDispatcher rdLista = request.getRequestDispatcher("/productos.jsp");
-                rdLista.forward(request, response);
-                break;
+                default:
+                    List<Producto> lista = productoDAO.listarProductos();
+                    request.setAttribute("productos", lista);
+                    RequestDispatcher rdLista = request.getRequestDispatcher("/productos.jsp");
+                    rdLista.forward(request, response);
+                    break;
+            }
+        } catch (Exception e) {
+            throw new ServletException("Error en GET de ProductoServlet", e);
         }
     }
 
@@ -66,25 +70,25 @@ public class ProductoServlet extends HttpServlet {
         String nombre = request.getParameter("nombre");
         double precio = Double.parseDouble(request.getParameter("precio"));
         int stock = Integer.parseInt(request.getParameter("stock"));
+        int categoriaId = Integer.parseInt(request.getParameter("categoriaId"));
 
-        if ("actualizar".equals(accion)) {
-            int id = Integer.parseInt(request.getParameter("id"));
-            productoDAO.actualizarStock(id, stock);
-        } else {
-            Producto nuevo = new Producto();
-            nuevo.setNombre(nombre);
-            nuevo.setPrecio(precio);
-            nuevo.setStock(stock);
-            productoDAO.insertar(nuevo);
+        try {
+            if ("actualizar".equals(accion)) {
+                int id = Integer.parseInt(request.getParameter("id"));
+                productoDAO.actualizarStock(id, stock);
+            } else {
+                productoDAO.insertar(nombre, precio, stock, categoriaId);
+            }
+            response.sendRedirect(request.getContextPath() + "/productos");
+        } catch (Exception e) {
+            throw new ServletException("Error en POST de ProductoServlet", e);
         }
-
-        response.sendRedirect(request.getContextPath() + "/productos");
     }
 
-    private Producto buscarPorId(int id) {
-        List<Producto> lista = productoDAO.consultar();
+    private Producto buscarPorId(int id) throws Exception {
+        List<Producto> lista = productoDAO.listarProductos();
         for (Producto p : lista) {
-            if (p.getId() == id) {
+            if (p.idProducto == id) {
                 return p;
             }
         }

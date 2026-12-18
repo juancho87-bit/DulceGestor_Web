@@ -1,6 +1,4 @@
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="java.util.List" %>
-<%@ page import="com.dulcegestor.modelo.Producto" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" language="java" import="java.util.List, com.dulcegestor.modelo.Producto" %>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -21,6 +19,7 @@
                 <th>Nombre</th>
                 <th>Precio</th>
                 <th>Stock</th>
+                <th>Categoría</th>
                 <th>Acciones</th>
             </tr>
         </thead>
@@ -31,14 +30,15 @@
                     for (Producto p : productos) {
             %>
             <tr>
-                <td><%= p.getId() %></td>
+                <td><%= p.getIdProducto() %></td>
                 <td><%= p.getNombre() %></td>
                 <td><%= p.getPrecio() %></td>
                 <td><%= p.getStock() %></td>
+                <td><%= p.getCategoriaId() %></td>
                 <td>
-                    <a href="<%= request.getContextPath() %>/productos?accion=editar&id=<%= p.getId() %>">Editar</a>
+                    <a href="<%= request.getContextPath() %>/productos?accion=editar&id=<%= p.getIdProducto() %>">Editar</a>
                     |
-                    <a href="<%= request.getContextPath() %>/productos?accion=eliminar&id=<%= p.getId() %>"
+                    <a href="<%= request.getContextPath() %>/productos?accion=eliminar&id=<%= p.getIdProducto() %>"
                        onclick="return confirm('¿Seguro que deseas eliminar este producto?');">Eliminar</a>
                 </td>
             </tr>
@@ -47,7 +47,7 @@
                 } else {
             %>
             <tr>
-                <td colspan="5">No hay productos registrados.</td>
+                <td colspan="6">No hay productos registrados.</td>
             </tr>
             <%
                 }

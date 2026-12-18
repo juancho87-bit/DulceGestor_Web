@@ -34,6 +34,26 @@ public class ProductoDAO {
         }
         con.close();
     }
+    
+public java.util.List<com.dulcegestor.modelo.Producto> listarProductos() throws Exception {
+        java.util.List<com.dulcegestor.modelo.Producto> lista = new java.util.ArrayList<>();
+        Connection con = ConexionBD.conectar();
+        String sql = "SELECT id_producto, nombre, precio, stock, id_categoria FROM PRODUCTO";
+        PreparedStatement ps = con.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            com.dulcegestor.modelo.Producto p = new com.dulcegestor.modelo.Producto();
+            p.idProducto = rs.getInt("id_producto");
+            p.nombre = rs.getString("nombre");
+            p.precio = rs.getDouble("precio");
+            p.stock = rs.getInt("stock");
+            p.categoriaId = rs.getInt("id_categoria");
+            lista.add(p);
+        }
+        con.close();
+        return lista;
+    }
+
 
     public void actualizarStock(int idProducto, int nuevoStock) throws Exception {
         Connection con = ConexionBD.conectar();
